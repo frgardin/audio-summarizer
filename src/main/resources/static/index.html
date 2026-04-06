@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Summarizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Audio Summarizer</h1>
+      <p class="subtitle">Speak, transcribe, and summarize with Claude AI</p>
+    </header>
+
+    <section class="transcript-section">
+      <div class="section-header">
+        <h2>Live Transcript</h2>
+        <div class="controls">
+          <button id="recordBtn" class="btn btn-primary">Start Recording</button>
+          <button id="clearBtn" class="btn btn-secondary">Clear</button>
+        </div>
+      </div>
+
+      <div id="status" class="status status-idle">
+        Ready — click "Start Recording" to begin
+      </div>
+
+      <textarea
+        id="transcriptArea"
+        class="transcript-area"
+        placeholder="Your transcript will appear here as you speak..."
+        rows="10"
+      ></textarea>
+
+      <div class="summarize-row">
+        <button id="summarizeBtn" class="btn btn-accent" disabled>
+          Summarize with Claude
+        </button>
+        <span id="charCount" class="char-count">0 characters</span>
+      </div>
+    </section>
+
+    <section class="summary-section" id="summarySection" hidden>
+      <h2>Summary</h2>
+      <div id="summaryContent" class="summary-content"></div>
+    </section>
+
+    <div id="errorBanner" class="error-banner" hidden></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -4,6 +4,7 @@ import com.anthropic.client.AnthropicClient;
 import com.anthropic.models.messages.Message;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
+import com.anthropic.models.messages.TextBlock;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -33,7 +34,7 @@ public class SummarizeService {
 
         return response.content().stream()
                 .flatMap(block -> block.text().stream())
-                .map(textBlock -> textBlock.text())
+                .map(TextBlock::text)
                 .findFirst()
                 .orElse("No summary was generated.");
     }
